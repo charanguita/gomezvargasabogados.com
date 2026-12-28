@@ -1125,6 +1125,24 @@ footer{
   .nav-name{display:none}
   .footer-monogram{flex-wrap:wrap}
 }
+
+/* Textos justificados a ambos lados; los guiones evitan huecos en celular */
+.section-lede,
+.perfil-text p,
+.servicio-desc,
+.servicio-list li,
+.blog-card p,
+.form-sub,
+.form-note,
+.footer-bio{
+  text-align:justify;
+  -webkit-hyphens:auto;
+  hyphens:auto;
+  hyphenate-limit-chars:5 2 3;
+}
+@media(max-width:768px){
+  .servicio-list li{text-align:left;-webkit-hyphens:manual;hyphens:manual}
+}
 </style>
 </head>
 <body>
