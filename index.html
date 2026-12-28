@@ -130,19 +130,10 @@ nav{
   gap:.9rem;
   color:#fff;
 }
-.nav-monogram{
-  font-family:'Cormorant Garamond',serif;
-  font-size:2.4rem;
-  font-weight:500;
-  color:#fff;
-  line-height:.85;
-  letter-spacing:-.04em;
-  padding-right:.9rem;
-  border-right:1px solid var(--gold);
-  margin-right:.2rem;
-}
-.nav-monogram .v{color:var(--gold)}
+.nav-monogram{height:58px;width:auto;display:block}
 .nav-name{
+  padding-left:1.1rem;
+  border-left:1px solid var(--gold);
   font-family:'Playfair Display',serif;
   font-size:1.05rem;
   letter-spacing:.04em;
@@ -339,7 +330,7 @@ h1.hero-title .lastname{
 .btn:hover .arrow{transform:translateX(4px)}
 
 /* hero photo */
-.hero-visual{position:relative}
+.hero-visual{position:relative;width:100%;max-width:340px;margin:0 auto}
 .hero-photo-wrap{
   position:relative;
   padding:14px;
@@ -355,6 +346,7 @@ h1.hero-title .lastname{
 }
 .hero-photo{
   width:100%;
+  height:auto;
   display:block;
   aspect-ratio:4/5;
   object-fit:cover;
@@ -817,6 +809,7 @@ h2.section-title em{
   position:relative;
   overflow:hidden;
 }
+.contacto::before,.contacto::after{pointer-events:none}
 .contacto::before{
   content:'';
   position:absolute;
@@ -979,6 +972,16 @@ h2.section-title em{
   font-style:italic;
 }
 
+.form-success a{color:var(--gold-light)}
+.form-error{
+  display:none;
+  color:#ffc9bd;
+  border:1px solid rgba(255,160,140,.5);
+  padding:.8rem 1rem;
+  margin-bottom:.75rem;
+  font-size:1.05rem;
+}
+
 /* ===== FOOTER ===== */
 footer{
   background:var(--navy-deep);
@@ -1004,19 +1007,10 @@ footer{
   gap:1rem;
   margin-bottom:1.25rem;
 }
-.footer-monogram-mark{
-  font-family:'Cormorant Garamond',serif;
-  color:#fff;
-  font-size:2.6rem;
-  font-weight:500;
-  line-height:.85;
-  letter-spacing:-.04em;
-  padding-right:1rem;
-  border-right:1px solid var(--gold);
-  margin-right:.3rem;
-}
-.footer-monogram-mark .v{color:var(--gold)}
+.footer-monogram-mark{height:80px;width:auto;display:block}
 .footer-monogram-text{
+  padding-left:1rem;
+  border-left:1px solid var(--gold);
   font-family:'Playfair Display',serif;
   color:#fff;
   font-size:1.15rem;
@@ -1074,7 +1068,7 @@ footer{
 /* ===== RESPONSIVE ===== */
 @media(max-width:980px){
   .hero-inner{grid-template-columns:1fr;gap:3rem}
-  .hero-visual{max-width:380px;margin:0 auto}
+  .hero-visual{max-width:300px}
   .perfil-grid{grid-template-columns:1fr;gap:3rem}
   .perfil-side{position:static}
   .servicios-grid{grid-template-columns:1fr}
@@ -1104,9 +1098,13 @@ footer{
   }
   .nav-links.open{display:flex}
   .nav-toggle{display:block}
+  .nav-monogram{height:52px}
   section{padding:4rem 1.25rem}
   .hero{padding:4rem 1.25rem 5rem}
   .stats{padding:2.5rem 1.25rem}
+  .stats-inner{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat{min-width:0;padding-left:.75rem;padding-right:.75rem}
+  .stat-label{overflow-wrap:anywhere;letter-spacing:.1em}
   .section-head{grid-template-columns:1fr;gap:1.25rem}
   .section-num{border-right:none;padding-right:0;font-size:2rem}
   h1.hero-title{font-size:2.7rem}
@@ -1117,6 +1115,15 @@ footer{
   .blog-card{padding:2rem 1.5rem}
   .footer-bottom{flex-direction:column;align-items:flex-start;text-align:left}
   .sectors-grid{grid-template-columns:1fr}
+}
+@media(min-width:769px) and (max-width:1060px){
+  .nav-name{display:none}
+  .nav-links{gap:1.75rem}
+  .nav-links a{white-space:nowrap}
+}
+@media(max-width:480px){
+  .nav-name{display:none}
+  .footer-monogram{flex-wrap:wrap}
 }
 </style>
 </head>
@@ -1134,7 +1141,7 @@ footer{
 <!-- ===== NAV ===== -->
 <nav>
   <a href="#top" class="nav-logo" style="text-decoration:none">
-    <div class="nav-monogram">G<span class="v">V</span></div>
+    <img class="nav-monogram" src="assets/logo-gva.png" width="253" height="95" alt="Gómez Vargas Abogados">
     <div class="nav-name">
       Richard Gómez Vargas
       <small>ABOGADO · BOGOTÁ</small>
@@ -1189,7 +1196,7 @@ footer{
         <span class="hero-corner tr"></span>
         <span class="hero-corner bl"></span>
         <span class="hero-corner br"></span>
-        <img class="hero-photo" src="assets/richard-color.jpg" alt="Richard Gómez Vargas, abogado">
+        <img class="hero-photo" src="assets/richard-color.jpg" width="800" height="1000" alt="Richard Gómez Vargas, abogado">
       </div>
       <div class="hero-photo-meta">Richard Gómez Vargas · Abogado</div>
     </div>
@@ -1511,19 +1518,20 @@ footer{
         <div class="form-title">Formulario de consulta</div>
         <p class="form-sub">Describa brevemente su caso. Le responderé personalmente en el menor tiempo posible.</p>
 
+        <form id="form-consulta" onsubmit="enviarFormulario(event)" novalidate>
         <div class="form-row">
           <div class="form-group">
-            <label>Nombre completo</label>
-            <input type="text" id="f-nombre" placeholder="Nombre y apellidos">
+            <label for="f-nombre">Nombre completo</label>
+            <input type="text" id="f-nombre" autocomplete="name" required placeholder="Nombre y apellidos">
           </div>
           <div class="form-group">
-            <label>Correo</label>
-            <input type="email" id="f-email" placeholder="su@correo.com">
+            <label for="f-email">Correo</label>
+            <input type="email" id="f-email" autocomplete="email" required placeholder="su@correo.com">
           </div>
         </div>
         <div class="form-group">
-          <label>Área de consulta</label>
-          <select id="f-asunto">
+          <label for="f-asunto">Área de consulta</label>
+          <select id="f-asunto" required>
             <option value="">Seleccione el área de su consulta</option>
             <option>Derecho Civil</option>
             <option>Derecho Financiero</option>
@@ -1536,11 +1544,13 @@ footer{
           </select>
         </div>
         <div class="form-group">
-          <label>Mensaje</label>
-          <textarea id="f-mensaje" placeholder="Describa brevemente su situación jurídica..."></textarea>
+          <label for="f-mensaje">Mensaje</label>
+          <textarea id="f-mensaje" required placeholder="Describa brevemente su situación jurídica..."></textarea>
         </div>
-        <button class="form-submit" onclick="enviarFormulario()">Enviar consulta →</button>
-        <div class="form-success" id="form-success">✓ Mensaje recibido. Me comunicaré con usted a la brevedad posible.</div>
+        <div class="form-error" id="form-error" role="alert"></div>
+        <button class="form-submit" type="submit">Continuar en WhatsApp →</button>
+        <div class="form-success" id="form-success" role="status">Su consulta aún no se ha enviado. Pulse <strong>enviar</strong> en WhatsApp para que yo la reciba.<br>¿No se abrió? <a id="form-wa" href="https://wa.me/573128042221" target="_blank" rel="noopener">Abrir WhatsApp con mi consulta</a></div>
+        </form>
       </div>
     </div>
   </div>
@@ -1552,7 +1562,7 @@ footer{
     <div class="footer-top">
       <div class="footer-brand">
         <div class="footer-monogram">
-          <div class="footer-monogram-mark">G<span class="v">V</span></div>
+          <img class="footer-monogram-mark" src="assets/logo-gva.png" width="253" height="95" alt="Gómez Vargas Abogados">
           <div class="footer-monogram-text">
             Richard Gómez Vargas
             <small>ABOGADO · BOGOTÁ</small>
@@ -1595,20 +1605,37 @@ function toggleNav(){
 function closeNav(){
   document.getElementById('nav-links').classList.remove('open');
 }
-function enviarFormulario(){
-  var n=document.getElementById('f-nombre').value.trim();
-  var e=document.getElementById('f-email').value.trim();
-  var a=document.getElementById('f-asunto').value;
-  var m=document.getElementById('f-mensaje').value.trim();
-  if(!n||!e||!a||!m){alert('Por favor complete todos los campos para continuar.');return;}
-  var s=document.getElementById('form-success');
-  s.style.display='block';
-  document.getElementById('f-nombre').value='';
-  document.getElementById('f-email').value='';
-  document.getElementById('f-asunto').value='';
-  document.getElementById('f-mensaje').value='';
-  var wa='https://wa.me/573128042221?text='+encodeURIComponent('Consulta de '+n+' ('+e+') — Área: '+a+'\n\n'+m);
-  setTimeout(function(){window.open(wa,'_blank');},800);
+function enviarFormulario(ev){
+  ev.preventDefault();
+  var err=document.getElementById('form-error');
+  var ok=document.getElementById('form-success');
+  err.style.display='none';
+  ok.style.display='none';
+  var campos=[
+    ['f-nombre','Escriba su nombre completo.'],
+    ['f-email','Escriba un correo válido, por ejemplo su@correo.com.'],
+    ['f-asunto','Seleccione el área de su consulta.'],
+    ['f-mensaje','Describa brevemente su caso.']
+  ];
+  for(var i=0;i<campos.length;i++){
+    var c=document.getElementById(campos[i][0]);
+    var vacio=!c.value.trim();
+    if(vacio||!c.checkValidity()){
+      err.textContent=campos[i][1];
+      err.style.display='block';
+      c.focus();
+      return;
+    }
+  }
+  function v(id){return document.getElementById(id).value.trim();}
+  var wa='https://wa.me/573128042221?text='+encodeURIComponent(
+    'Consulta de '+v('f-nombre')+' ('+v('f-email')+') — Área: '+v('f-asunto')+'\n\n'+v('f-mensaje'));
+  // Se abre dentro del clic para que el navegador no bloquee la ventana.
+  // Los datos no se borran: el enlace permite reintentar.
+  document.getElementById('form-wa').href=wa;
+  ok.style.display='block';
+  var w=window.open(wa,'_blank');
+  if(w)w.opener=null;
 }
 </script>
 
